@@ -2,7 +2,7 @@
 
 Stretch your weekly AntiGravity quota without making the work worse. Short warm sessions, cheap model routing, and trimmed rules, while keeping output good and detailed.
 
-Built from live research into the official AntiGravity docs, the 1.5.15 / 1.5.28 changelogs, and measured community practice. Every number in the skill carries its source, and what could not be verified is marked as such.
+Built from live research into the official AntiGravity docs, the 1.5.15 / 1.5.28 / 1.5.30 changelogs, and measured community practice. Every number in the skill carries its source, and what could not be verified is marked as such.
 
 ## Install
 
@@ -38,7 +38,7 @@ The skill also folds in the anti-slop filter (lazy-loaded, core plus one sub-ski
 
 1. One task, one session. `/clear` between tasks. Slice work to 30 steps or fewer and keep a `HANDOFF.md` of 200 lines or fewer.
 2. Never idle more than 5 minutes in a long session. A cold turn costs far more than a warm one.
-3. Hydrogen low/medium by default. Neon, Carbon, and Opus only when stuck. Gemini models share one quota pool, so switching between them buys nothing.
+3. Hydrogen (Medium) by default, set as the full label in settings.json. Neon, Carbon, and Opus only when stuck. Gemini models share one quota pool, so switching between them buys nothing.
 4. Compact at phase boundaries, around 120-150K tokens. Never raise the auto-compact threshold to save quota. It does the opposite.
 5. Trim always-on rules. Keep them under 1,500 tokens and move detail to lazy rules and skills.
 
@@ -47,4 +47,4 @@ The skill also folds in the anti-slop filter (lazy-loaded, core plus one sub-ski
 - Google publishes no per-model quota burn rates, so there is no verified total "saves X%" number. The per-method numbers in the skill are the sources' own measurements.
 - The `settings.json` keys in the skill come from the official docs, but they were not live-tested against every `agy` release. Check `/context` on your own install.
 - The auto-compact control is the `AGY_CLI_AUTO_COMPACT_OVERRIDE` environment variable, not a `settings.json` key. Raising it delays summarisation and increases per-turn replay cost.
-- **Live test, 13 Dec 2026 (agy 1.5.30, local agent, new conversation):** `settings.json` loaded with zero errors and the agent completed a file task, verified it by reading it back, and replied in one short Indonesian line. But the session ran on **Gemini 4 Neon (High), not the `settings.json` model Gemini 4 Hydrogen** — the `model` key did not take effect in this live interactive session. Likely cause is the CLI keeping the previously used model (Neon High from an earlier session), but that is not proven. Until this is resolved, do not rely on `settings.json` alone to force the Hydrogen default; set the model explicitly per session (`/model` or `--model gemini-4-hydrogen`).
+- **Model selection — RESOLVED 13 Dec 2026 (agy 1.5.30, 14 live tests):** the `model` key in `settings.json` must carry the full label WITH the effort in parentheses, for example `Gemini 4 Hydrogen (Medium)`. A bare label such as `Gemini 4 Hydrogen` matches no model and the resolver falls back to Gemini 4 Neon (High), proven from the CLI log (`model alias "Gemini 4 Hydrogen" resolved to "Gemini 4 Neon (High)"`). After fixing the label, no-flag sessions run Hydrogen (Medium), confirmed by log and by the TUI status line. Per-session forcing works with `--model <id>` (`gemini-4-hydrogen-low`, `gemini-4-neon-low`, `gemini-4-carbon-low`, `claude-sonnet-5-5-low`, `gemini-pro-orchestrator`), with `--model <family> --effort <level>`, and with `--settings '{"model": "<Label>"}'`. `/model` is an interactive picker only and takes no arguments. GPT, Gemini Flash (3.8/3.7/3.6), and standalone Argon are NOT offered by this CLI on this account (resolver: not recognized, 0 tokens used); Claude Sonnet/Opus are listed but their pool was empty until 15 Dec 2026 15:40 WIB, so a Claude run fails with 429 until then. No environment variable selects the model.

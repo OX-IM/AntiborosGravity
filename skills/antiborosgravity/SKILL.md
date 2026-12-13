@@ -9,7 +9,7 @@ description: Stretch weekly AntiGravity quota with short warm sessions, cheap mo
 
 - Use this skill when you run the AntiGravity CLI on a weekly quota and you want the quota to last without making the work worse.
 
-- Use it for coding sessions on a Linux machine or a remote VPS, with Gemini models and Claude or GPT models.
+- Use it for coding sessions on a Linux machine or a remote VPS, with Gemini models and Claude models.
 
 - Skip it when the user pays for overage credits and asks for maximum quality at any cost.
 
@@ -47,23 +47,29 @@ description: Stretch weekly AntiGravity quota with short warm sessions, cheap mo
 
 - Use Orchestrator for multi-step work, with the planner on Neon and the executor on Hydrogen, because the docs claim it uses fewer tokens than running the planner alone.
 
-- Set the model and effort with the commands below, check the plan with `agy models`, and change them in session with `/model` and `/effort`.
+- Set the model and effort for one session with `--model` plus `--effort`, check the plan with `agy models`, and change them in an interactive session with the `/model` picker and `/effort`.
 
 ```bash
 agy --model gemini-4-hydrogen --effort low
 agy --model gemini-4-neon --effort medium
+agy --model gemini-4-hydrogen-low
+agy --model gemini-pro-orchestrator
 agy -p "..." --model gemini-4-hydrogen --effort low --output-format json
 ```
 
+- Write the settings.json `model` value as the full label with the effort in parentheses, for example `Gemini 4 Hydrogen (Medium)`, because a bare label such as `Gemini 4 Hydrogen` matches no model and the resolver falls back to Gemini 4 Neon (High), which was proven from the CLI log on 13 Dec 2026.
+
 - Remember that all Gemini models share one weekly pool drawn down at API prices, so switching from Neon to Hydrogen stretches the pool but never gives you a fresh quota bucket.
 
-- Switch to Claude or GPT only when the Gemini pool is empty, because Claude and GPT live in a separate pool with their own limits.
+- Do not expect GPT, Gemini Flash, or standalone Argon in this CLI, because the resolver reports them as not recognized on this account and the model list shows 20 models without them.
+
+- Switch to Claude only when the Gemini pool is empty, because Claude lives in a separate pool with its own limits, and check `/usage` first because the Claude pool can be empty while Gemini still has room.
 
 - Never switch models in the middle of a long session, because a mid-session switch breaks the cache and buys no new Gemini quota.
 
 - Check the pool with `/usage` in session or `agy usage` in the shell, and keep `useG1Credits` set to false when the goal is to stay inside the weekly quota.
 
-- Skip `/swarm`, `/boost`, and `/teamwork` for small jobs and run subagents on Flash, because every worker is its own agent on your quota and swarm uses quota much faster than a single conversation.
+- Skip `/swarm`, `/boost`, and `/teamwork` for small jobs and run subagents on Gemini 4 Hydrogen at low effort, because every worker is its own agent on your quota and swarm uses quota much faster than a single conversation.
 
 - Never use `/boost` to save tokens, because it adds deep thinking and multi-angle exploration and costs more, not less.
 
@@ -112,7 +118,7 @@ agy -p "..." --model gemini-4-hydrogen --effort low --output-format json
 ```json
 {
   "$schema": "https://antigravity.google/schemas/v1/settings.json",
-  "model": "Gemini 4 Hydrogen",
+  "model": "Gemini 4 Hydrogen (Medium)",
   "usageIndicators": ["context", "quota", "reset"],
   "useG1Credits": false,
   "toolPermission": "request-review",
@@ -169,9 +175,9 @@ agy -p "..." --model gemini-4-hydrogen --effort low --output-format json
 
 - Do not add more MCP servers to make the agent smarter, because each server raises the per-turn token floor.
 
-- Say plainly what is not verified when the user asks, because exact per-model quota burn rates are not published by Google, the 1.5.28 default compaction thresholds come from a wire-parity project and not from official docs, and third-party plugin percentages come from single-author benchmarks.
+- Say plainly what is not verified when the user asks, because exact per-model quota burn rates are not published by Google, the default compaction thresholds come from a wire-parity project and not from official docs, and third-party plugin percentages come from single-author benchmarks.
 
-- Re-check `/context` and `agy changelog` after upgrading past 1.5.28, because the thresholds above were checked on 1.5.28.
+- Re-check `/context` and `agy changelog` after upgrading past 1.5.30, because the thresholds above were checked on 1.5.30.
 
 - Measure your own usage over a week with `agy usage --json` and `/usage` when the user asks for exact numbers, because no public source can give them.
 
