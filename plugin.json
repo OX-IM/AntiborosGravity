@@ -1,4 +1,11 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "antiborosgravity",
-  "version": "1.0.0"
+  "displayName": "AntiborosGravity",
+  "description": "Stretch weekly Antigravity quota with short warm sessions, cheap model routing, and trimmed rules for agy CLI coding work.",
+  "version": "1.0.0",
+  "author": "OX-IM",
+  "repository": "https://github.com/OX-IM/AntiborosGravity",
+  "license": "MIT",
+  "keywords": ["antigravity", "agy", "quota", "tokens", "workflow"]
 }
