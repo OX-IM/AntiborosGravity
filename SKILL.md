@@ -1,3 +1,8 @@
+---
+name: antiborosgravity
+description: Stretch weekly AntiGravity quota with short warm sessions, cheap model routing, and trimmed rules, while keeping output good and detailed, for agy CLI coding work.
+---
+
 # AntiborosGravity
 
 ## When to use this skill

@@ -20,6 +20,12 @@ agy plugin install https://github.com/OX-IM/AntiborosGravity
 
 Manual install: clone this repo and copy the folder into your skills directory.
 
+### Install status (tested 13 Dec 2026)
+
+- `npx skills add OX-IM/AntiborosGravity` — **failed on the first version of this repo.** The skills CLI inspected the repo and skipped `SKILL.md` because it had no frontmatter `name` and `description` (`No valid skills found`). Fixed in this push: `SKILL.md` now carries frontmatter with `name` and `description`. An end-to-end install re-test after the fix has not been run yet.
+- `agy plugin install https://github.com/OX-IM/AntiborosGravity` — **not live-tested against this repo yet.** The command form is the standard one, but whether this repo installs cleanly as a plugin is still unverified. Manual install (clone and copy) works regardless.
+- `LICENSE` (MIT) is included so the skill can be forked and reused safely.
+
 ## What is inside
 
 - `SKILL.md` — the full method: one task per session, keep the prompt cache warm, route models and effort by difficulty, trim always-on rules, verified `settings.json` keys, daily commands, and the myths that do not save tokens.
@@ -40,3 +46,4 @@ The skill also folds in the anti-slop filter (lazy-loaded, core plus one sub-ski
 - Google publishes no per-model quota burn rates, so there is no verified total "saves X%" number. The per-method numbers in the skill are the sources' own measurements.
 - The `settings.json` keys in the skill come from the official docs, but they were not live-tested against every `agy` release. Check `/context` on your own install.
 - The auto-compact control is the `AGY_CLI_AUTO_COMPACT_OVERRIDE` environment variable, not a `settings.json` key. Raising it delays summarisation and increases per-turn replay cost.
+- **Live test, 13 Dec 2026 (agy 1.5.30, local agent, new conversation):** `settings.json` loaded with zero errors and the agent completed a file task, verified it by reading it back, and replied in one short Indonesian line. But the session ran on **Gemini 4 Neon (High), not the `settings.json` model Gemini 4 Hydrogen** — the `model` key did not take effect in this live interactive session. Likely cause is the CLI keeping the previously used model (Neon High from an earlier session), but that is not proven. Until this is resolved, do not rely on `settings.json` alone to force the Hydrogen default; set the model explicitly per session (`/model` or `--model gemini-4-hydrogen`).
