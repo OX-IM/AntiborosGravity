@@ -18,18 +18,19 @@ For AntiGravity:
 agy plugin install https://github.com/OX-IM/AntiborosGravity
 ```
 
-Manual install: clone this repo and copy the folder into your skills directory.
+Manual install: clone this repo and copy `skills/antiborosgravity` into your skills directory.
 
-### Install status (tested 13 Dec 2026)
+### Install status (tested 13 Dec 2026, agy 1.5.30)
 
-- `npx skills add OX-IM/AntiborosGravity` — **failed on the first version of this repo.** The skills CLI inspected the repo and skipped `SKILL.md` because it had no frontmatter `name` and `description` (`No valid skills found`). Fixed in this push: `SKILL.md` now carries frontmatter with `name` and `description`. An end-to-end install re-test after the fix has not been run yet.
-- `agy plugin install https://github.com/OX-IM/AntiborosGravity` — **not live-tested against this repo yet.** The command form is the standard one, but whether this repo installs cleanly as a plugin is still unverified. Manual install (clone and copy) works regardless.
+- `npx skills add OX-IM/AntiborosGravity` — **verified working.** Installed end-to-end in an isolated test (fresh HOME and project directory): the skill lands at `.agents/skills/antiborosgravity/` (`SKILL.md` + `skill.yaml`), pinned to the pushed commit in `skills-lock.json`, and links to agents including Antigravity CLI. An earlier version of this repo failed this install because `SKILL.md` had no frontmatter `name` and `description` (`No valid skills found`); that is fixed.
+- `agy plugin install https://github.com/OX-IM/AntiborosGravity` — **verified working.** Installs cleanly (1 skill, enabled, version 1.0.0), shows in `agy plugin list`, and uninstalls cleanly (`agy plugin uninstall antiborosgravity`). `agy plugin validate` on this repo passes with 0 errors (one note: no logo, so the plugin shows a generic icon). This route needs `plugin.json` at the repo root, which is now included. An earlier layout without `plugin.json` failed install with `could not detect plugin structure`.
 - `LICENSE` (MIT) is included so the skill can be forked and reused safely.
 
 ## What is inside
 
-- `SKILL.md` — the full method: one task per session, keep the prompt cache warm, route models and effort by difficulty, trim always-on rules, verified `settings.json` keys, daily commands, and the myths that do not save tokens.
-- `skill.yaml` — skill metadata.
+- `plugin.json` — the AntiGravity plugin manifest (`name` + `version` 1.0.0).
+- `skills/antiborosgravity/SKILL.md` — the full method: one task per session, keep the prompt cache warm, route models and effort by difficulty, trim always-on rules, verified `settings.json` keys, daily commands, and the myths that do not save tokens.
+- `skills/antiborosgravity/skill.yaml` — skill metadata.
 
 The skill also folds in the anti-slop filter (lazy-loaded, core plus one sub-skill per task, Delivery Gate once before delivery), so output stays crafted instead of generic while the quota lasts longer.
 
